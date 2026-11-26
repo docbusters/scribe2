@@ -35,6 +35,8 @@ export interface ScribeProps<C extends BaseComponent<string, DataValue> = never>
     showTopToolbar?: boolean;
     /** Whether to display the button that prints the document to the console in edit mode. Defaults to false. */
     showPrintButton?: boolean;
+    /** Whether to display the document title, in view and edit mode. Defaults to true. When false the title is neither shown nor editable, but it stays in the document. */
+    showTitle?: boolean;
 }
 
 export interface CustomBindingSubscribable {

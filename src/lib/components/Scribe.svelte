@@ -31,7 +31,7 @@
 	import { getAncestorChain, hasDarkClass } from '../utils/darkTheme.js';
 	import { calculateDocumentBindingUsages } from '../utils/bindingUsages.js';
 
-	let { id, class: className = "", style, document, bindings, customBindings = {}, registry, mode = 'view', ondocumentchange, onbindingchange, lang = 'en', showBindingsPanel = true, showTopToolbar = true, showPrintButton = false }: ScribeProps = $props();
+	let { id, class: className = "", style, document, bindings, customBindings = {}, registry, mode = 'view', ondocumentchange, onbindingchange, lang = 'en', showBindingsPanel = true, showTopToolbar = true, showPrintButton = false, showTitle = true }: ScribeProps = $props();
 
 	// svelte-ignore state_referenced_locally
 	const i18n = setI18n(lang);
@@ -330,7 +330,9 @@
 		</Button>
 	{/if}
 	{#if documentState}
-		<DocumentTitle isEditMode={mode === 'edit'} text={title} />
+		{#if showTitle}
+			<DocumentTitle isEditMode={mode === 'edit'} text={title} />
+		{/if}
 		<div {style} bind:this={dataOrder} class="scribe-sections">
 			{#if !loading}
 				{#each sections as section (section.id)}

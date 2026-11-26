@@ -20,7 +20,8 @@
 			lang: { type: 'String' },
 			showBindingsPanel: { type: 'Boolean' },
 			showTopToolbar: { type: 'Boolean' },
-			showPrintButton: { type: 'Boolean' }
+			showPrintButton: { type: 'Boolean' },
+			showTitle: { type: 'Boolean' }
 		}
 	}}
 />
@@ -46,7 +47,8 @@
 		lang,
 		showBindingsPanel,
 		showTopToolbar,
-		showPrintButton
+		showPrintButton,
+		showTitle
 	}: ScribeProps = $props();
 
 	let inner = $state<{
@@ -90,4 +92,5 @@
 	{showBindingsPanel}
 	{showTopToolbar}
 	{showPrintButton}
+	{showTitle}
 />
