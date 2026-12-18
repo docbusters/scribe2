@@ -88,7 +88,6 @@
 		align-items: stretch;
 		width: 100%;
 		padding: 0.5rem 0.75rem;
-		overflow-x: auto;
 		background-color: var(--scribe-popover);
 		border: 1px solid var(--scribe-border-color);
 		border-radius: var(--scribe-radius-xl);
@@ -96,7 +95,7 @@
 		user-select: none;
 	}
 
-	/* Only the buttons, to sit inside a bar of the host. The scroll stays, so a narrow bar scrolls the ribbon */
+	/* Only the buttons, to sit inside a bar of the host. The ribbon never scrolls: in a narrow bar its groups wrap to a new row */
 	.scribe-top-toolbar.is-bare {
 		position: static;
 		z-index: auto;

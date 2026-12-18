@@ -186,6 +186,7 @@
     .component-editor {
         display: flex;
         flex-direction: row;
+        flex-wrap: wrap;
         align-items: stretch;
         justify-content: flex-start;
     }
