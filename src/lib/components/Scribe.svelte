@@ -28,7 +28,7 @@
 	import DocumentTitle from './utilComponents/DocumentTitle.svelte';
 	import BindingsFloatingPanel from './bindings/BindingsFloatingPanel.svelte';
 	import { setI18n } from '../i18n/i18n.svelte.js';
-	import { getAncestorChain, hasDarkClass } from '../utils/darkTheme.js';
+	import { getAncestorChain, isDarkTheme } from '../utils/darkTheme.js';
 	import { calculateDocumentBindingUsages } from '../utils/bindingUsages.js';
 
 	let { id, class: className = "", style, document, bindings, customBindings = {}, registry, mode = 'view', ondocumentchange, onbindingchange, lang = 'en', showBindingsPanel = true, showTopToolbar = true, showPrintButton = false, showTitle = true }: ScribeProps = $props();
@@ -60,7 +60,7 @@
 		}
 	});
 
-	// Dark mode follows the rule of the CSS: a `.dark` on the root element or on any ancestor (`<html>`, a wrapper, the Scribe element)
+	// Dark mode follows the rule of the CSS: the closest `.dark` or `.light` on the root element or on an ancestor (`<html>`, a wrapper, the Scribe element)
 	// themes Scribe, and it is kept up to date: `classList` is not reactive, so a MutationObserver watches the class attribute of each node
 	// of the chain. It does not watch `<html>` with `subtree`, as Scribe itself toggles classes all the time (hover, selected) and the
 	// observer would fire constantly. The `class` prop is on the root element in the Svelte case, so it is in the chain as well.
@@ -70,7 +70,7 @@
 
 		const chain = getAncestorChain(rootElement);
 		const update = () => {
-			isDarkMode = hasDarkClass(chain);
+			isDarkMode = isDarkTheme(chain);
 		};
 		update();
 

@@ -3,7 +3,9 @@
    Hosts customise Scribe by overriding the BASE tokens below. The DERIVED
    tokens further down are computed from them, so they follow any override.
    ========================================================================== */
-:root {
+/* `.light` declares them again, so it forces the light theme inside a `.dark` ancestor */
+:root,
+.light {
 	/* Page */
 	--scribe-doc-background: oklch(0.962 0.002 250); /* The desk the sections lie on */
 	--scribe-doc-foreground: oklch(0.2 0.005 260); /* Default text colour */
@@ -98,7 +100,8 @@
 	--scribe-radius-4xl: calc(var(--scribe-radius) * 2.6);
 }
 
-/* Dark theme: add the `dark` class to <html>, to a wrapper, or to the Scribe element itself. */
+/* Dark theme: add the `dark` class to <html>, to a wrapper, or to the Scribe element itself. The closest `dark` or `light`
+   class wins, so a `.dark` inside a `.light` ancestor is dark and the other way round. */
 :root.dark,
 .dark {
 	--scribe-doc-background: oklch(0.15 0.004 260);
@@ -145,6 +148,7 @@
    content that is portalled out), so they are computed from whatever base value applies there,
    including a `.dark` or host override. Keep this list of selectors in sync with the components. */
 :root,
+.light,
 .dark,
 .scribe-document,
 scribe-interpreter,

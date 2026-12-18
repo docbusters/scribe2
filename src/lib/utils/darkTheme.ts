@@ -22,7 +22,14 @@ export function getAncestorChain(element: ThemeNode): ThemeNode[] {
     return chain;
 }
 
-/** The same rule as the CSS (`.dark` sets the `--scribe-*` tokens, which the descendants inherit): dark when any node of the chain has the class `dark` */
-export function hasDarkClass(chain: ThemeNode[]): boolean {
-    return chain.some((node) => node.classList.contains('dark'));
+/**
+ * The same rule as the CSS (`.dark` and `.light` set the `--scribe-*` tokens, which the descendants inherit): the closest node of the
+ * chain with the class `dark` or `light` decides. Without either it is light
+ */
+export function isDarkTheme(chain: ThemeNode[]): boolean {
+    for (const node of chain) {
+        if (node.classList.contains('dark')) return true;
+        if (node.classList.contains('light')) return false;
+    }
+    return false;
 }
