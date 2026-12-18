@@ -179,12 +179,12 @@
             <div class="current-series">
                 {#if draftSeries.length > 0}
                     <ul>
-                        {#each draftSeries.filter(s => s.key !== selectedKey) as s, i (s.key)}
+                        {#each draftSeries.filter(s => s.key !== selectedKey) as s (s.key)}
                             <li class="series-card {s.hidden ? 'is-hidden' : ''}">
                                 <div class="series-info">
                                     <div class="color-picker-container">
-                                        <input type="color" bind:value={draftSeries[i].color} class="color-picker" title={i18n.t('chartConfig.changeColor')} aria-label={i18n.t('chartConfig.changeColor')} />
-                                        <div class="color-picker-ring" style="border-color: {draftSeries[i].color};"></div>
+                                        <input type="color" bind:value={s.color} class="color-picker" title={i18n.t('chartConfig.changeColor')} aria-label={i18n.t('chartConfig.changeColor')} />
+                                        <div class="color-picker-ring" style="border-color: {s.color};"></div>
                                     </div>
                                     <div class="series-text">
                                         <span class="series-label">{s.label}</span>
